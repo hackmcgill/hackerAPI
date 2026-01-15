@@ -14,7 +14,7 @@ Branch: krubenok/modernization
 ---
 
 ## Phase 0 — Baseline + Inventory
-- Status: Not started
+- Status: In progress
 - Owner: TBD
 - Target date: TBD
 - Steps:
@@ -24,11 +24,35 @@ Branch: krubenok/modernization
   4. API surface map (routes + schemas)
   5. Test inventory + baseline run
 - Checkpoints:
-  - [ ] Dependency list with risk notes
+  - [x] Dependency list with risk notes
   - [x] Runtime decision recorded
-  - [ ] Env var catalog complete
+  - [x] Env var catalog complete
   - [ ] Endpoint inventory complete
-  - [ ] Test baseline results captured
+  - [x] Test baseline results captured
+
+### Phase 0 findings (2026-01-15)
+- Dependency audit notes:
+  - Deprecated: cryptiles@4.1.3, hoek@6.0.3, boom@7.2.2
+  - Redundant types: @types/mongoose, @types/mongodb (both deprecated)
+  - Vulnerabilities: npm audit reports 41 (9 low, 14 moderate, 15 high, 3 critical)
+- Env var catalog (from code scan):
+  - AUTH_PROVIDER_X509_CERT_URL, AUTH_URI, BUCKET_NAME, CLIENT_EMAIL, CLIENT_ID, CLIENT_X509_CERT_URL
+  - COOKIE_SAME_SITE, COOKIE_SECRET
+  - DB_ADDRESS_DEPLOY, DB_ADDRESS_DEV, DB_ADDRESS_TEST
+  - DB_PASS_DEPLOY, DB_PASS_DEV, DB_PASS_TEST
+  - DB_USER_DEPLOY, DB_USER_DEV, DB_USER_TEST
+  - FRONTEND_ADDRESS_BETA, FRONTEND_ADDRESS_DEPLOY, FRONTEND_ADDRESS_DEV
+  - GOOGLE_APPLICATION_CREDENTIALS
+  - JWT_CONFIRM_ACC_SECRET, JWT_RESET_PWD_SECRET
+  - NO_REPLY_EMAIL, NODE_ENV, PORT
+  - PRIVATE_KEY, PRIVATE_KEY_ID, PROJECT_ID, SENDGRID_API_KEY, TOKEN_URI, TYPE
+- API inventory (initial):
+  - Route modules: account, auth, emails, hacker, role, search, settings, sponsor, team, travel, volunteer (+ index)
+  - HTTP methods found: GET/POST/PATCH (no PUT/DELETE found)
+- Baseline runs:
+  - npm ci: succeeds with warnings (see dependency notes)
+  - npm test: fails (missing BUCKET_NAME/SendGrid creds; storage service throws)
+  - eslint (no-fix): fails with 139 errors (primarily no-unused-vars, no-prototype-builtins, parser error in team.middleware.js)
 
 ## Phase 1 — Tooling + Repo Hygiene
 - Status: Not started
