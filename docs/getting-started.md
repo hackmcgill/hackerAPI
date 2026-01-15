@@ -32,3 +32,15 @@
 ## Testing the API
 
 In order to test that you have set up the API properly, run `npm run test`.
+
+### Running tests without live API keys
+
+The test script enables mocks for SendGrid and GCS via environment flags:
+
+- `MOCK_SENDGRID=true`
+- `MOCK_GCS=true`
+
+This avoids the need for live API keys, but you still need a MongoDB instance and the test DB env vars.
+
+The default test script also sets placeholder JWT/COOKIE secrets and a local test DB address
+(`127.0.0.1:27017/hackerAPI_test`). Override these in your `.env` if needed.

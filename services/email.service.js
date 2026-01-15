@@ -10,7 +10,10 @@ const Handlebars = require("handlebars");
 
 class EmailService {
     constructor(apiKey) {
-        client.setApiKey(apiKey);
+        this.useMock = process.env.MOCK_SENDGRID === "true";
+        if (!this.useMock) {
+            client.setApiKey(apiKey);
+        }
     }
 
     /**
@@ -19,6 +22,10 @@ class EmailService {
      * @param {(err?)=>void} callback
      */
     send(mailData, callback = () => {}) {
+        if (this.useMock) {
+            callback();
+            return Promise.resolve([{ statusCode: 200 }]);
+        }
         if (env.isTest()) {
             //Silence all actual emails if we're testing
             mailData.mailSettings = {
@@ -43,6 +50,17 @@ class EmailService {
      * @param {(err?)=>void} callback
      */
     sendMultiple(mailData, callback = () => {}) {
+        if (this.useMock) {
+            const recipients = Array.isArray(mailData.to)
+                ? mailData.to
+                : [mailData.to];
+            callback();
+            return Promise.resolve(
+                recipients.map(() => ({
+                    statusCode: 200,
+                })),
+            );
+        }
         return client
             .sendMultiple(mailData)
             .then((response) => {

@@ -154,7 +154,7 @@ Branch: krubenok/modernization
   - [ ] Pre-commit configured
 
 ## Phase 6 — Tests + Quality Gates
-- Status: Not started
+- Status: In progress
 - Owner: TBD
 - Target date: TBD
 - Steps:
@@ -164,6 +164,11 @@ Branch: krubenok/modernization
 - Checkpoints:
   - [ ] Tests pass in CI
   - [ ] Coverage target met
+
+### Phase 6 notes (2026-01-15)
+- Added MOCK_GCS and MOCK_SENDGRID flags with in-memory mocks for tests; default test script enables both.
+- Test script now sets placeholder JWT/COOKIE secrets and a local DB_ADDRESS_TEST default.
+- npm test now reaches database setup but fails if MongoDB is not running (rolebindings drop timeout).
 
 ## Phase 7 — CI/CD Modernization
 - Status: Not started

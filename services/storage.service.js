@@ -4,7 +4,16 @@ const GStorage = require("@google-cloud/storage");
 const Logger = require("./logger.service");
 class StorageService {
     constructor() {
-        this.bucketName = process.env.BUCKET_NAME;
+        this.useMock = process.env.MOCK_GCS === "true";
+        this.bucketName =
+            process.env.BUCKET_NAME || (this.useMock ? "mock-bucket" : undefined);
+        if (this.useMock) {
+            this.mockStore = new Map();
+            return;
+        }
+        if (!this.bucketName) {
+            throw new Error("BUCKET_NAME is required to use Cloud Storage.");
+        }
         try {
             this.storage = new GStorage.Storage();
         } catch (error) {
@@ -20,6 +29,10 @@ class StorageService {
      * @returns {Promise<string>} the address of the file that was uploaded
      */
     upload(file, gcfilename) {
+        if (this.useMock) {
+            this.mockStore.set(gcfilename, Buffer.from(file.buffer));
+            return Promise.resolve(this.getPublicUrl(gcfilename));
+        }
         const blob = this.bucket.file(gcfilename);
         const blobStream = blob.createWriteStream({
             metadata: {
@@ -43,6 +56,12 @@ class StorageService {
      * @returns {Promise<[Buffer]>} the file data that was returned
      */
     download(filename) {
+        if (this.useMock) {
+            if (!this.mockStore.has(filename)) {
+                return Promise.reject("file does not exist");
+            }
+            return Promise.resolve([this.mockStore.get(filename)]);
+        }
         const file = this.bucket.file(filename);
         return new Promise((resolve, reject) => {
             file.exists().then((doesExist) => {
@@ -62,6 +81,10 @@ class StorageService {
      * @returns {Promise<[ApiResponse]>}
      */
     delete(filename) {
+        if (this.useMock) {
+            this.mockStore.delete(filename);
+            return Promise.resolve([{ statusCode: 200 }]);
+        }
         const file = this.bucket.file(filename);
         return file.delete();
     }
@@ -72,6 +95,9 @@ class StorageService {
      * @returns {Promise<[Boolean]>}
      */
     exists(filename) {
+        if (this.useMock) {
+            return Promise.resolve([this.mockStore.has(filename)]);
+        }
         const file = this.bucket.file(filename);
         return file.exists();
     }
@@ -80,6 +106,9 @@ class StorageService {
      * @param {string} filename the path of the file
      */
     getPublicUrl(filename) {
+        if (this.useMock) {
+            return `mock://storage/${this.bucketName}/${filename}`;
+        }
         return `https://storage.googleapis.com/${this.bucket.name}/${filename}`;
     }
 }

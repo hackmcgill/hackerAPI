@@ -14,7 +14,7 @@ bun run test
 bun run dev
 ```
 
-Note: tests require env vars/secrets (see ledger env catalog).
+Note: tests run with mocked SendGrid/GCS and placeholder JWT/COOKIE secrets by default, but still require MongoDB.
 
 ## How to use and contribute
 
