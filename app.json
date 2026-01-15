@@ -31,7 +31,7 @@
         "NO_REPLY_EMAIL": {
             "description": "Noreply email address"
         },
-        "NO_REPLY_EMAIL": {
+        "BUCKET_NAME": {
             "description": "GCP Storage Bucket Name"
         },
         "TYPE": {

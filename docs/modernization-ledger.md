@@ -93,7 +93,7 @@ Branch: krubenok/modernization
 - Added packageManager metadata (bun@1.1.0) and script aliases (dev, lint:check, format:check).
 
 ## Phase 2 — Runtime + Build System
-- Status: Not started
+- Status: In progress
 - Owner: TBD
 - Target date: TBD
 - Steps:
@@ -105,6 +105,11 @@ Branch: krubenok/modernization
   - [ ] Runtime upgrade done
   - [ ] Containers build
   - [ ] Dev boot documented
+
+### Phase 2 notes (2026-01-15)
+- Dockerfile uses node:carbon and pins Node 9.9.0 via n; runs `npm run debug` in container.
+- Procfile uses `npm run deploy`.
+- app.json targets Heroku nodejs buildpack; fixed duplicate NO_REPLY_EMAIL entry to BUCKET_NAME.
 
 ## Phase 3 — TypeScript Foundations
 - Status: Not started
