@@ -102,14 +102,16 @@ Branch: krubenok/modernization
   3. Update Dockerfile/Procfile
   4. Document local dev bootstrap
 - Checkpoints:
-  - [ ] Runtime upgrade done
+  - [x] Runtime upgrade done
   - [ ] Containers build
-  - [ ] Dev boot documented
+  - [x] Dev boot documented
 
 ### Phase 2 notes (2026-01-15)
-- Dockerfile uses node:carbon and pins Node 9.9.0 via n; runs `npm run debug` in container.
-- Procfile uses `npm run deploy`.
-- app.json targets Heroku nodejs buildpack; fixed duplicate NO_REPLY_EMAIL entry to BUCKET_NAME.
+- Dockerfile now uses oven/bun:1.1.0 and runs `bun run deploy`.
+- Procfile now uses `bun run deploy`.
+- package.json deploy script uses Bun to launch the app.
+- README dev commands updated to Bun.
+- app.json targets Heroku nodejs buildpack; fixed duplicate NO_REPLY_EMAIL entry to BUCKET_NAME (buildpack update pending).
 
 ## Phase 3 — TypeScript Foundations
 - Status: Not started

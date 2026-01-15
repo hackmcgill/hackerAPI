@@ -9,9 +9,9 @@ See `docs/modernization-ledger.md` for the rolling plan and checkpoints. Runtime
 ## Development (current)
 
 ```bash
-npm ci
-npm test
-npm run start
+bun install
+bun run test
+bun run dev
 ```
 
 Note: tests require env vars/secrets (see ledger env catalog).

@@ -1,1 +1,1 @@
-web: npm run deploy
+web: bun run deploy
