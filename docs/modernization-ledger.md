@@ -5,7 +5,7 @@ Last updated: 2026-01-15
 Branch: krubenok/modernization
 
 ## Guiding decisions (record here as they are made)
-- Runtime: TBD (Node LTS vs Bun)
+- Runtime: Bun (target)
 - Module system: TBD (ESM vs CJS interop)
 - Lint/format: TBD (oxlint/oxfmt vs Biome)
 - Test runner: Mocha (current) → TBD
@@ -19,13 +19,13 @@ Branch: krubenok/modernization
 - Target date: TBD
 - Steps:
   1. Dependency audit (runtime + dev + security)
-  2. Runtime decision (Node LTS vs Bun)
+  2. Runtime decision (Bun target)
   3. Env/config audit (all env vars, secrets, defaults)
   4. API surface map (routes + schemas)
   5. Test inventory + baseline run
 - Checkpoints:
   - [ ] Dependency list with risk notes
-  - [ ] Runtime decision recorded
+  - [x] Runtime decision recorded
   - [ ] Env var catalog complete
   - [ ] Endpoint inventory complete
   - [ ] Test baseline results captured
