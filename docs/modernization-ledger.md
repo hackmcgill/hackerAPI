@@ -74,7 +74,7 @@ Branch: krubenok/modernization
   - eslint (no-fix): fails with 139 errors (primarily no-unused-vars, no-prototype-builtins, parser error in team.middleware.js)
 
 ## Phase 1 — Tooling + Repo Hygiene
-- Status: In progress
+- Status: Complete
 - Owner: TBD
 - Target date: TBD
 - Steps:
@@ -83,13 +83,14 @@ Branch: krubenok/modernization
   3. Remove legacy CI references (Travis badges)
   4. Update README with current dev workflow
 - Checkpoints:
-  - [ ] Scripts normalized
+  - [x] Scripts normalized
   - [x] Editor config added
   - [x] README/CI badges updated
 
 ### Phase 1 notes (2026-01-15)
 - Added .editorconfig with 4-space defaults and Markdown trim exceptions.
 - Removed Travis badges; added modernization note and current dev commands in README.
+- Added packageManager metadata (bun@1.1.0) and script aliases (dev, lint:check, format:check).
 
 ## Phase 2 — Runtime + Build System
 - Status: Not started
