@@ -2,15 +2,19 @@
 
 API for registration, live-site
 
-## Builds
+## Modernization
 
-### Master
+See `docs/modernization-ledger.md` for the rolling plan and checkpoints. Runtime target is Bun.
 
-[![Build Status](https://travis-ci.org/hackmcgill/hackerAPI.svg?branch=master)](https://travis-ci.org/hackmcgill/hackerAPI)
+## Development (current)
 
-### Develop
+```bash
+npm ci
+npm test
+npm run start
+```
 
-[![Build Status](https://travis-ci.org/hackmcgill/hackerAPI.svg?branch=develop)](https://travis-ci.org/hackmcgill/hackerAPI)
+Note: tests require env vars/secrets (see ledger env catalog).
 
 ## How to use and contribute
 

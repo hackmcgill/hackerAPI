@@ -74,7 +74,7 @@ Branch: krubenok/modernization
   - eslint (no-fix): fails with 139 errors (primarily no-unused-vars, no-prototype-builtins, parser error in team.middleware.js)
 
 ## Phase 1 — Tooling + Repo Hygiene
-- Status: Not started
+- Status: In progress
 - Owner: TBD
 - Target date: TBD
 - Steps:
@@ -84,8 +84,12 @@ Branch: krubenok/modernization
   4. Update README with current dev workflow
 - Checkpoints:
   - [ ] Scripts normalized
-  - [ ] Editor config added
-  - [ ] README/CI badges updated
+  - [x] Editor config added
+  - [x] README/CI badges updated
+
+### Phase 1 notes (2026-01-15)
+- Added .editorconfig with 4-space defaults and Markdown trim exceptions.
+- Removed Travis badges; added modernization note and current dev commands in README.
 
 ## Phase 2 — Runtime + Build System
 - Status: Not started
