@@ -14,7 +14,7 @@ Branch: krubenok/modernization
 ---
 
 ## Phase 0 — Baseline + Inventory
-- Status: In progress
+- Status: Complete
 - Owner: TBD
 - Target date: TBD
 - Steps:
