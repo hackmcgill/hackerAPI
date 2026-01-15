@@ -27,7 +27,7 @@ Branch: krubenok/modernization
   - [x] Dependency list with risk notes
   - [x] Runtime decision recorded
   - [x] Env var catalog complete
-  - [ ] Endpoint inventory complete
+  - [x] Endpoint inventory complete
   - [x] Test baseline results captured
 
 ### Phase 0 findings (2026-01-15)
@@ -46,8 +46,27 @@ Branch: krubenok/modernization
   - JWT_CONFIRM_ACC_SECRET, JWT_RESET_PWD_SECRET
   - NO_REPLY_EMAIL, NODE_ENV, PORT
   - PRIVATE_KEY, PRIVATE_KEY_ID, PROJECT_ID, SENDGRID_API_KEY, TOKEN_URI, TYPE
-- API inventory (initial):
-  - Route modules: account, auth, emails, hacker, role, search, settings, sponsor, team, travel, volunteer (+ index)
+- API inventory (from @api tags):
+  - index: GET / (version)
+  - account: GET /account/self, GET /account/invite, GET /account/:id, POST /account/, POST /account/invite, PATCH /account/:id
+  - auth: POST /auth/login, GET /auth/logout, POST /auth/password/forgot, PATCH /auth/password/change,
+    POST /auth/password/reset, POST /auth/confirm/:token, GET /auth/rolebindings/:id, GET /auth/confirm/resend,
+    GET /auth/roles
+  - emails: GET /email/automated/status/:status/count, POST /email/automated/status/:status
+  - hacker: GET /hacker/self, GET /hacker/stats, GET /hacker/:id, GET /hacker/email/:email, GET /hacker/resume:id,
+    POST /hacker/, POST /hacker/assignReviewers, POST /hacker/resume/:id, POST /hacker/email/weekOf/:id,
+    POST /hacker/email/dayOf/:id, PATCH /hacker/status/:id, PATCH /hacker/reviewerStatus/:id,
+    PATCH /hacker/reviewerStatus2/:id, PATCH /hacker/reviewerName/:id, PATCH /hacker/reviewerName2/:id,
+    PATCH /hacker/reviewerComments/:id, PATCH /hacker/accept/:id, PATCH /hacker/acceptEmail/:email,
+    PATCH /hacker/batchAccept/, PATCH /hacker/checkin/:id, PATCH /hacker/:id, PATCH /hacker/confirmation/:id
+  - role: POST /api/role/
+  - search: GET /search/
+  - settings: GET /settings/, PATCH /settings/
+  - sponsor: GET /sponsor/self, GET /sponsor/:id, POST /sponsor/, PATCH /sponsor/
+  - team: POST /team/, PATCH /team/join/, PATCH /team/leave/, PATCH /team/:hackerId, GET /team/:id
+  - travel: GET /travel/self, GET /travel/:id, GET /travel/email/:email, POST /travel/,
+    PATCH /travel/status/:id, PATCH /travel/offer/:id
+  - volunteer: GET /volunteer/:id, POST /volunteer/
   - HTTP methods found: GET/POST/PATCH (no PUT/DELETE found)
 - Baseline runs:
   - npm ci: succeeds with warnings (see dependency notes)
