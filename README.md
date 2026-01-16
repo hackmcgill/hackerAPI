@@ -16,6 +16,11 @@ bun run dev
 
 Note: tests run with mocked SendGrid/GCS and placeholder JWT/COOKIE secrets by default, but still require MongoDB.
 
+## Devcontainer
+
+Open the repo in a devcontainer to get MongoDB + Bun prewired. The container sets
+`DB_ADDRESS_DEV` and `DB_ADDRESS_TEST` for the bundled Mongo service.
+
 ## How to use and contribute
 
 See documentation here: <https://docs.mchacks.ca>

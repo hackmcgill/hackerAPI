@@ -9,9 +9,9 @@
 ## Setting up this repo
 
 1. Clone the repository: `git clone https://github.com/hackmcgill/hackerAPI.git`
-2. Make sure you have the following tools:
+2. Make sure you have the following tools (or use the devcontainer instead):
     1. `git`: <https://git-scm.com/downloads>
-    2. `mongodb`: <https://docs.mongodb.com/manual/installation/>
+     2. `mongodb`: <https://docs.mongodb.com/manual/installation/>
         1. Make sure you also have the `/data/db` directory.
         2. To test the installation, run `mongod`.
     3. `node`: <https://nodejs.org/en/download/>
@@ -21,7 +21,13 @@
     1. `kubectl`: <https://kubernetes.io/docs/tasks/tools/install-kubectl/>
     2. `gcloud`: <https://cloud.google.com/sdk/install>
 4. Create a `.env` file in the root directory, and populate the fields as per `.env.example`.
-5. run `npm install`
+5. run `bun install`
+
+### Devcontainer setup (recommended)
+
+Open the repository in a devcontainer to start MongoDB automatically and avoid
+manual local installs. The devcontainer sets `DB_ADDRESS_DEV` and `DB_ADDRESS_TEST`
+to the bundled Mongo service.
 
 ## Setting up the database
 

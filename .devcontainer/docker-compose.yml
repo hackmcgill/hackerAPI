@@ -1,0 +1,34 @@
+version: "3.8"
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    volumes:
+      - ..:/workspaces/hackerAPI:cached
+    command: sleep infinity
+    depends_on:
+      - mongo
+    environment:
+      NODE_ENV: development
+      DB_ADDRESS_DEV: mongo:27017/hackerAPI_dev
+      DB_ADDRESS_TEST: mongo:27017/hackerAPI_test
+      MOCK_GCS: "true"
+      MOCK_SENDGRID: "true"
+      JWT_INVITE_SECRET: dev
+      JWT_RESET_PWD_SECRET: dev
+      JWT_CONFIRM_ACC_SECRET: dev
+      COOKIE_SECRET: dev
+      FRONTEND_ADDRESS_DEV: localhost:1337
+    ports:
+      - "8080:8080"
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

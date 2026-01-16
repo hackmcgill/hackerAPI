@@ -112,6 +112,7 @@ Branch: krubenok/modernization
 - package.json deploy script uses Bun to launch the app.
 - README dev commands updated to Bun.
 - app.json targets Heroku nodejs buildpack; fixed duplicate NO_REPLY_EMAIL entry to BUCKET_NAME (buildpack update pending).
+- Added devcontainer + docker-compose with MongoDB for local dev and tests.
 
 ## Phase 3 — TypeScript Foundations
 - Status: Not started
