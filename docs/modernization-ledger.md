@@ -1,17 +1,32 @@
 # Modernization Ledger
 
 Created: 2026-01-15
-Last updated: 2026-01-15
+Last updated: 2026-01-16
 Branch: krubenok/modernization
 
 ## Guiding decisions (record here as they are made)
-- Runtime: Bun (target)
-- Module system: TBD (ESM vs CJS interop)
-- Lint/format: TBD (oxlint/oxfmt vs Biome)
-- Test runner: Mocha (current) → TBD
-- API docs: apidoc → OpenAPI (target)
+- Runtime: Bun (local + production target)
+- Hosting provider: TBD (avoid lock-in where possible)
+- Package manager: Bun (decided)
+- Bundler: Bun (decided)
+- Test runner: Bun test (decided)
+- Database: Convex (decided)
+- Frontend stack: TanStack Start (decided)
+- Repo strategy: monorepo (frontend + API) for shared types (target)
+- Module system: ESM (decided)
+- Lint/format: oxlint + oxfmt (decided)
+- Typechecking: tsgo (TypeScript 7 preview)
+- TypeScript runtime: Bun native .ts execution (no type-stripping step)
+- Behavior contract: functional parity required; signatures may change when improving janky behavior
+- API layer: no standalone REST API; Convex functions are the backend
+- Quality gates: strict-by-default linting/typing; run oxlint with `--type-aware --type-check`; avoid lint/format disables unless no reasonable alternative
+- Integrations: abstract 3rd-party APIs with swappable providers + local stand-ins
+- Backward compatibility: not required (single cutover is acceptable)
 
 ---
+
+## Definition of Done (per phase)
+- Lint, format, and tests must pass for the touched scope before a phase is marked complete.
 
 ## Phase 0 — Baseline + Inventory
 - Status: Complete
@@ -92,129 +107,126 @@ Branch: krubenok/modernization
 - Removed Travis badges; added modernization note and current dev commands in README.
 - Added packageManager metadata (bun@1.1.0) and script aliases (dev, lint:check, format:check).
 
-## Phase 2 — Runtime + Build System
-- Status: In progress
-- Owner: TBD
-- Target date: TBD
-- Steps:
-  1. Upgrade runtime
-  2. Refresh lockfile
-  3. Update Dockerfile/Procfile
-  4. Document local dev bootstrap
-- Checkpoints:
-  - [x] Runtime upgrade done
-  - [ ] Containers build
-  - [x] Dev boot documented
-
-### Phase 2 notes (2026-01-15)
-- Dockerfile now uses oven/bun:1.1.0 and runs `bun run deploy`.
-- Procfile now uses `bun run deploy`.
-- package.json deploy script uses Bun to launch the app.
-- README dev commands updated to Bun.
-- app.json targets Heroku nodejs buildpack; fixed duplicate NO_REPLY_EMAIL entry to BUCKET_NAME (buildpack update pending).
-- Added devcontainer + docker-compose with MongoDB for local dev and tests.
-
-## Phase 3 — TypeScript Foundations
+## Phase 2 — Architecture + Parity Strategy
 - Status: Not started
 - Owner: TBD
 - Target date: TBD
 - Steps:
-  1. Add tsconfig + build pipeline
-  2. Add core types (Express/Mongoose)
-  3. Define path alias strategy
-  4. Decide on ESM/CJS strategy
+  1. Finalize runtime constraints (Bun) and .ts execution plan
+  2. Capture the existing behavior in feature specs (flows, roles, inputs/outputs)
+  3. Define parity policy and improvement backlog (what jank we will fix vs keep)
+  4. Inventory external integrations and define provider interface list (email, storage, etc.)
+  5. Build scenario tests based on desired behavior, with documented deltas
 - Checkpoints:
-  - [ ] TS compiles
-  - [ ] Module system decision recorded
-  - [ ] First module migrated
+  - [ ] Runtime constraints + TS execution plan recorded
+  - [ ] Behavior specs + parity policy committed
+  - [ ] Provider interface list committed
+  - [ ] Scenario tests authored with improvement deltas tracked
 
-## Phase 4 — Code Migration (Layered)
+## Phase 3 — Monorepo + Frontend Platform
 - Status: Not started
 - Owner: TBD
 - Target date: TBD
 - Steps:
-  1. Migrate models → services → controllers → routes
-  2. Remove legacy libs (q, promise.allsettled, old multer)
-  3. Normalize error handling + validation
+  1. Adopt TanStack Start and define repo layout
+  2. Stand up monorepo tooling and shared packages
+  3. Define shared types and Convex client strategy for end-to-end typing
+  4. Scaffold dashboard shell and baseline auth flow
 - Checkpoints:
-  - [ ] Models migrated
-  - [ ] Services migrated
-  - [ ] Controllers/routes migrated
-  - [ ] Legacy libs removed
+  - [ ] Monorepo builds and runs locally
+  - [ ] Shared types consumed by frontend + API
+  - [ ] Dashboard shell loads with basic auth wiring
 
-## Phase 5 — Lint/Format (oxlint/oxfmt or Biome)
+## Phase 4 — Convex Foundations
 - Status: Not started
 - Owner: TBD
 - Target date: TBD
 - Steps:
-  1. Choose lint/format tool
-  2. Migrate rules/configs
-  3. Add pre-commit hooks
+  1. Initialize Convex project and dev workflow (`bunx convex dev`)
+  2. Design Convex schema + indexes for existing domain models
+  3. Choose auth strategy (identity, sessions/tokens) and map current auth flows
+  4. Define file storage strategy and replace GCS dependency plan
+  5. Define provider interfaces for email/storage/other external APIs
+  6. Build local stand-ins for provider interfaces (no API keys required)
 - Checkpoints:
-  - [ ] Lint/format passes
-  - [ ] Pre-commit configured
+  - [ ] Convex dev deployment runs locally
+  - [ ] Schema + indexes compile cleanly
+  - [ ] First query/mutation for one domain works end-to-end
+  - [ ] Provider abstractions implemented with local stand-ins
 
-## Phase 6 — Tests + Quality Gates
-- Status: In progress
-- Owner: TBD
-- Target date: TBD
-- Steps:
-  1. Update tests for TS build
-  2. Add smoke test and minimal e2e
-  3. Define coverage target
-- Checkpoints:
-  - [ ] Tests pass in CI
-  - [ ] Coverage target met
-
-### Phase 6 notes (2026-01-15)
-- Added MOCK_GCS and MOCK_SENDGRID flags with in-memory mocks for tests; default test script enables both.
-- Test script now sets placeholder JWT/COOKIE secrets and a local DB_ADDRESS_TEST default.
-- npm test now reaches database setup but fails if MongoDB is not running (rolebindings drop timeout).
-
-## Phase 7 — CI/CD Modernization
+## Phase 5 — Data Migration + Import
 - Status: Not started
 - Owner: TBD
 - Target date: TBD
 - Steps:
-  1. GitHub Actions pipeline
-  2. Cache deps + artifacts
-  3. Deploy flow validation
+  1. Map Mongo collections/fields to Convex tables and relationships
+  2. Build export + transform scripts from Mongo
+  3. Import into Convex (`bunx convex import`)
+  4. Validate data parity (counts, key relationships, invariants)
 - Checkpoints:
-  - [ ] CI green
-  - [ ] Deploy pipeline validated
+  - [ ] Export/transform pipeline is repeatable
+  - [ ] Convex import completes without errors
+  - [ ] Parity checks documented and passing
 
-## Phase 8 — Observability + Security
+## Phase 6 — Convex Functions + Dashboard Integration
 - Status: Not started
 - Owner: TBD
 - Target date: TBD
 - Steps:
-  1. Structured logging improvements
-  2. Request tracing
-  3. Dependency scanning
+  1. Implement Convex queries/mutations/actions per domain with shared validation
+  2. Wire TanStack Start routes to Convex functions with typed clients
+  3. Migrate flows in vertical slices and verify with scenario tests
 - Checkpoints:
-  - [ ] Structured logs
-  - [ ] Security scans clean
+  - [ ] Auth + account flows pass scenario tests
+  - [ ] Hacker flows pass scenario tests
+  - [ ] Team/travel/sponsor/volunteer flows pass scenario tests
+  - [ ] Settings/search/emails/role flows pass scenario tests
 
-## Phase 9 — Docs + API Contracts
+## Phase 7 — Quality Gates + CI/CD
 - Status: Not started
 - Owner: TBD
 - Target date: TBD
 - Steps:
-  1. OpenAPI spec generation
-  2. Doc publishing flow
-  3. Versioning strategy
+  1. Update test harness to run against Convex dev
+  2. Add smoke tests and minimal e2e coverage
+  3. Implement CI pipeline with caching and deploy validation
 - Checkpoints:
-  - [ ] OpenAPI spec published
+  - [ ] Tests green in CI
+  - [ ] Coverage target defined and met
+  - [ ] CI deploy validation passes
+
+## Phase 8 — Hosting + Operations
+- Status: Not started
+- Owner: TBD
+- Target date: TBD
+- Steps:
+  1. Select hosting provider for TanStack Start app
+  2. Define environment/secrets management for app + Convex
+  3. Add structured logging and request tracing
+- Checkpoints:
+  - [ ] Staging deploy is live
+  - [ ] Production deploy runbook complete
+
+## Phase 9 — Docs + Behavior Contracts
+- Status: Not started
+- Owner: TBD
+- Target date: TBD
+- Steps:
+  1. Publish behavior specs and parity deltas for the new implementation
+  2. Update docs site and local dev docs
+  3. Document new operational workflows
+- Checkpoints:
+  - [ ] Behavior specs published
   - [ ] Docs verified
 
-## Phase 10 — Cleanup + Deprecations
+## Phase 10 — Cleanup + Deletions
 - Status: Not started
 - Owner: TBD
 - Target date: TBD
 - Steps:
-  1. Remove dead code
-  2. Deprecate old endpoints
-  3. Cleanup legacy configs
+  1. Remove Mongo/Mongoose and legacy libs (q, promise.allsettled, old multer)
+  2. Remove Heroku-specific configs (Procfile, app.json, buildpacks)
+  3. Remove unused scripts and legacy configs
 - Checkpoints:
-  - [ ] Dead code removed
-  - [ ] Deprecation notices complete
+  - [ ] Legacy code removed
+  - [ ] Repo contains only Bun + Convex stack
