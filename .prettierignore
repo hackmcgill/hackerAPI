@@ -1,4 +1,6 @@
 assets/
-docs/
+apps/web/.output/
+apps/web/src/routeTree.gen.ts
+convex/_generated/
 node_modules/
 package-lock.json
