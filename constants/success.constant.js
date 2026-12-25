@@ -32,6 +32,9 @@ const TRAVEL_READ = "Travel retrieval successful.";
 const TRAVEL_CREATE = "Travel creation successful.";
 const TRAVEL_UPDATE = "Travel update successful.";
 
+const NFC_READ = "NFC tag retrieval successful.";
+const NFC_ASSIGN = "NFC tag assignment successful.";
+
 const ROLE_CREATE = "Role creation successful.";
 
 const SEARCH_QUERY = "Query search successful. Returning results.";
@@ -88,6 +91,9 @@ module.exports = {
     TRAVEL_READ: TRAVEL_READ,
     TRAVEL_CREATE: TRAVEL_CREATE,
     TRAVE_UPDATE: TRAVEL_UPDATE,
+
+    NFC_READ: NFC_READ,
+    NFC_ASSIGN: NFC_ASSIGN,
 
     ROLE_CREATE: ROLE_CREATE,
 

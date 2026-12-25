@@ -6,7 +6,7 @@
  * ===***===***===***===***===***===***===***===***===
  *
  * If you are adding a route to this list, update this number
- * next avaiable createFromTime value: 182
+ * next avaiable createFromTime value: 184
  *
  * If you are deleting a route from this list, please add the ID to the list of 'reserved' IDs,
  * so that we don't accidentally assign someone to a given ID.
@@ -156,62 +156,62 @@ const hackerRoutes = {
     patchAnyReviewerStatusById: {
         requestType: Constants.REQUEST_TYPES.PATCH,
         uri: "/api/hacker/reviewerStatus/" + Constants.ROLE_CATEGORIES.ALL,
-        _id: mongoose.Types.ObjectId.createFromTime(168)
+        _id: mongoose.Types.ObjectId.createFromTime(168),
     },
     patchSelfReviewerStatusById: {
         requestType: Constants.REQUEST_TYPES.PATCH,
         uri: "/api/hacker/reviewerStatus/" + Constants.ROLE_CATEGORIES.SELF,
-        _id: mongoose.Types.ObjectId.createFromTime(169)
+        _id: mongoose.Types.ObjectId.createFromTime(169),
     },
     patchAnyReviewerStatus2ById: {
         requestType: Constants.REQUEST_TYPES.PATCH,
         uri: "/api/hacker/reviewerStatus2/" + Constants.ROLE_CATEGORIES.ALL,
-        _id: mongoose.Types.ObjectId.createFromTime(170)
+        _id: mongoose.Types.ObjectId.createFromTime(170),
     },
     patchSelfReviewerStatus2ById: {
         requestType: Constants.REQUEST_TYPES.PATCH,
         uri: "/api/hacker/reviewerStatus2/" + Constants.ROLE_CATEGORIES.SELF,
-        _id: mongoose.Types.ObjectId.createFromTime(171)
+        _id: mongoose.Types.ObjectId.createFromTime(171),
     },
     patchAnyReviewerNameById: {
         requestType: Constants.REQUEST_TYPES.PATCH,
         uri: "/api/hacker/reviewerName/" + Constants.ROLE_CATEGORIES.ALL,
-        _id: mongoose.Types.ObjectId.createFromTime(172)
+        _id: mongoose.Types.ObjectId.createFromTime(172),
     },
     patchSelfReviewerNameById: {
         requestType: Constants.REQUEST_TYPES.PATCH,
         uri: "/api/hacker/reviewerName/" + Constants.ROLE_CATEGORIES.SELF,
-        _id: mongoose.Types.ObjectId.createFromTime(173)
+        _id: mongoose.Types.ObjectId.createFromTime(173),
     },
     patchAnyReviewerName2ById: {
         requestType: Constants.REQUEST_TYPES.PATCH,
         uri: "/api/hacker/reviewerName2/" + Constants.ROLE_CATEGORIES.ALL,
-        _id: mongoose.Types.ObjectId.createFromTime(174)
+        _id: mongoose.Types.ObjectId.createFromTime(174),
     },
     patchSelfReviewerName2ById: {
         requestType: Constants.REQUEST_TYPES.PATCH,
         uri: "/api/hacker/reviewerName2/" + Constants.ROLE_CATEGORIES.SELF,
-        _id: mongoose.Types.ObjectId.createFromTime(175)
+        _id: mongoose.Types.ObjectId.createFromTime(175),
     },
     patchAnyReviewerCommentsById: {
         requestType: Constants.REQUEST_TYPES.PATCH,
         uri: "/api/hacker/reviewerComments/" + Constants.ROLE_CATEGORIES.ALL,
-        _id: mongoose.Types.ObjectId.createFromTime(176)
+        _id: mongoose.Types.ObjectId.createFromTime(176),
     },
     patchSelfReviewerCommentsById: {
         requestType: Constants.REQUEST_TYPES.PATCH,
         uri: "/api/hacker/reviewerComments/" + Constants.ROLE_CATEGORIES.SELF,
-        _id: mongoose.Types.ObjectId.createFromTime(177)
+        _id: mongoose.Types.ObjectId.createFromTime(177),
     },
     patchAnyReviewerComments2ById: {
         requestType: Constants.REQUEST_TYPES.PATCH,
         uri: "/api/hacker/reviewerComments2/" + Constants.ROLE_CATEGORIES.ALL,
-        _id: mongoose.Types.ObjectId.createFromTime(178)
+        _id: mongoose.Types.ObjectId.createFromTime(178),
     },
     patchSelfReviewerComments2ById: {
         requestType: Constants.REQUEST_TYPES.PATCH,
         uri: "/api/hacker/reviewerComments2/" + Constants.ROLE_CATEGORIES.SELF,
-        _id: mongoose.Types.ObjectId.createFromTime(179)
+        _id: mongoose.Types.ObjectId.createFromTime(179),
     },
     // patchAnyReviewerNameById: {
     //     requestType: Constants.REQUEST_TYPES.PATCH,
@@ -470,6 +470,19 @@ const settingsRoutes = {
     },
 };
 
+const nfcRoutes = {
+    getAnyById: {
+        requestType: Constants.REQUEST_TYPES.GET,
+        uri: "/api/nfc/" + Constants.ROLE_CATEGORIES.ALL,
+        _id: mongoose.Types.ObjectId.createFromTime(183),
+    },
+    patchAnyAssignById: {
+        requestType: Constants.REQUEST_TYPES.PATCH,
+        uri: "/api/nfc/assign/" + Constants.ROLE_CATEGORIES.ALL,
+        _id: mongoose.Types.ObjectId.createFromTime(182),
+    },
+};
+
 const allRoutes = {
     Auth: authRoutes,
     Account: accountRoutes,
@@ -482,6 +495,7 @@ const allRoutes = {
     Search: searchRoutes,
     Settings: settingsRoutes,
     Staff: staffRoutes,
+    Nfc: nfcRoutes,
 };
 
 /**
@@ -528,6 +542,7 @@ module.exports = {
     searchRoutes: searchRoutes,
     settingsRoutes: settingsRoutes,
     staffRoutes: staffRoutes,
+    nfcRoutes: nfcRoutes,
     allRoutes: allRoutes,
     listAllRoutes: listAllRoutes,
 };

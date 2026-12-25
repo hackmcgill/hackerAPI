@@ -1,7 +1,7 @@
 "use strict";
 const Constants = {
     General: require("./general.constant"),
-    Routes: require("./routes.constant")
+    Routes: require("./routes.constant"),
 };
 const mongoose = require("mongoose");
 
@@ -16,11 +16,12 @@ const accountRole = {
         Constants.Routes.accountRoutes.getSelf,
         Constants.Routes.accountRoutes.getSelfById,
         Constants.Routes.accountRoutes.patchSelfById,
-        Constants.Routes.settingsRoutes.getSettings
-    ]
+        Constants.Routes.settingsRoutes.getSettings,
+    ],
 };
 
-const hackboardRestrictedRoutes = [ // hackboard permissions is all staff routes minus these routes
+const hackboardRestrictedRoutes = [
+    // hackboard permissions is all staff routes minus these routes
     Constants.Routes.hackerRoutes.postAnySendWeekOfEmail,
     Constants.Routes.hackerRoutes.postSelfSendWeekOfEmail,
     Constants.Routes.hackerRoutes.postAnySendDayOfEmail,
@@ -31,19 +32,19 @@ const hackboardRestrictedRoutes = [ // hackboard permissions is all staff routes
     Constants.Routes.hackerRoutes.patchAcceptHackerByEmail,
     Constants.Routes.hackerRoutes.patchAcceptHackerByArrayOfIds,
     Constants.Routes.settingsRoutes.getSettings,
-    Constants.Routes.settingsRoutes.patchSettings
+    Constants.Routes.settingsRoutes.patchSettings,
 ];
 
 const adminRole = {
     _id: mongoose.Types.ObjectId.createFromTime(1),
     name: Constants.General.STAFF,
-    routes: Constants.Routes.listAllRoutes()
+    routes: Constants.Routes.listAllRoutes(),
 };
 
 const hackboardRole = {
     _id: mongoose.Types.ObjectId.createFromTime(9),
     name: "Hackboard",
-    routes: createHackboardRoutes()
+    routes: createHackboardRoutes(),
 };
 
 const hackerRole = {
@@ -66,8 +67,8 @@ const hackerRole = {
         Constants.Routes.teamRoutes.patchSelfById,
         Constants.Routes.teamRoutes.post,
         Constants.Routes.teamRoutes.get,
-        Constants.Routes.teamRoutes.leave
-    ]
+        Constants.Routes.teamRoutes.leave,
+    ],
 };
 
 const volunteerRole = {
@@ -80,8 +81,11 @@ const volunteerRole = {
         Constants.Routes.hackerRoutes.patchAnyCheckInById,
         Constants.Routes.hackerRoutes.patchSelfCheckInById,
 
-        Constants.Routes.teamRoutes.get
-    ]
+        Constants.Routes.teamRoutes.get,
+
+        Constants.Routes.nfcRoutes.getAnyById,
+        Constants.Routes.nfcRoutes.patchAnyAssignById,
+    ],
 };
 
 const sponsorT1Role = {
@@ -96,8 +100,8 @@ const sponsorT1Role = {
         Constants.Routes.searchRoutes.get,
         Constants.Routes.accountRoutes.getAnyById,
         Constants.Routes.hackerRoutes.getAnyById,
-        Constants.Routes.teamRoutes.get
-    ]
+        Constants.Routes.teamRoutes.get,
+    ],
 };
 
 const sponsorT2Role = {
@@ -112,8 +116,8 @@ const sponsorT2Role = {
         Constants.Routes.searchRoutes.get,
         Constants.Routes.accountRoutes.getAnyById,
         Constants.Routes.hackerRoutes.getAnyById,
-        Constants.Routes.teamRoutes.get
-    ]
+        Constants.Routes.teamRoutes.get,
+    ],
 };
 
 const sponsorT3Role = {
@@ -128,8 +132,8 @@ const sponsorT3Role = {
         Constants.Routes.searchRoutes.get,
         Constants.Routes.accountRoutes.getAnyById,
         Constants.Routes.hackerRoutes.getAnyById,
-        Constants.Routes.teamRoutes.get
-    ]
+        Constants.Routes.teamRoutes.get,
+    ],
 };
 
 const sponsorT4Role = {
@@ -144,8 +148,8 @@ const sponsorT4Role = {
         Constants.Routes.searchRoutes.get,
         Constants.Routes.accountRoutes.getAnyById,
         Constants.Routes.hackerRoutes.getAnyById,
-        Constants.Routes.teamRoutes.get
-    ]
+        Constants.Routes.teamRoutes.get,
+    ],
 };
 
 const sponsorT5Role = {
@@ -160,8 +164,8 @@ const sponsorT5Role = {
         Constants.Routes.searchRoutes.get,
         Constants.Routes.accountRoutes.getAnyById,
         Constants.Routes.hackerRoutes.getAnyById,
-        Constants.Routes.teamRoutes.get
-    ]
+        Constants.Routes.teamRoutes.get,
+    ],
 };
 
 const singularRoles = createAllSingularRoles();
@@ -170,7 +174,7 @@ const allRolesArray = Object.values(allRolesObject);
 
 function createHackboardRoutes() {
     const restrictedRouteIds = new Set(
-        hackboardRestrictedRoutes.map((route) => route._id.toString())
+        hackboardRestrictedRoutes.map((route) => route._id.toString()),
     );
     return Constants.Routes.listAllRoutes().filter((route) => {
         return !restrictedRouteIds.has(route._id.toString());
@@ -201,7 +205,7 @@ function createAllSingularRoles() {
             let role = {
                 _id: routeGroup[routeKey]._id,
                 name: routeKey + routeGroupKey,
-                routes: routeGroup[routeKey]
+                routes: routeGroup[routeKey],
             };
             let roleName = role.name;
             roles[roleName] = role;
@@ -226,7 +230,7 @@ function createAllRoles() {
         sponsorT2Role: sponsorT2Role,
         sponsorT3Role: sponsorT3Role,
         sponsorT4Role: sponsorT4Role,
-        sponsorT5Role: sponsorT5Role
+        sponsorT5Role: sponsorT5Role,
     };
 
     const singularRoles = createAllSingularRoles();
@@ -256,5 +260,5 @@ module.exports = {
     allRolesObject: allRolesObject,
     allRolesArray: allRolesArray,
     createAllSingularRoles: createAllSingularRoles,
-    createAllRoles: createAllRoles
+    createAllRoles: createAllRoles,
 };
