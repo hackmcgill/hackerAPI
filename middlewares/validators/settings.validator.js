@@ -8,5 +8,6 @@ module.exports = {
         VALIDATOR.dateValidator("body", "confirmTime", true),
         VALIDATOR.booleanValidator("body", "isRemote", true),
         VALIDATOR.booleanValidator("body", "checkinOpen", true),
-    ]
+        VALIDATOR.booleanValidator("body", "registrationOpen", true),
+    ],
 };

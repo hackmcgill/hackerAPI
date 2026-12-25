@@ -21,6 +21,10 @@ const settings = new mongoose.Schema({
     checkinOpen: {
         type: Boolean,
         default: false
+    },
+    registrationOpen: {
+        type: Boolean,
+        default: false
     }
 });
 
