@@ -33,6 +33,8 @@ const hackboardRestrictedRoutes = [
     Constants.Routes.hackerRoutes.patchAcceptHackerByArrayOfIds,
     Constants.Routes.settingsRoutes.getSettings,
     Constants.Routes.settingsRoutes.patchSettings,
+    Constants.Routes.nfcRoutes.getAll,
+    Constants.Routes.nfcRoutes.patchAnyUnassignById,
 ];
 
 const adminRole = {

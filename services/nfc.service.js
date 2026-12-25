@@ -1,4 +1,5 @@
 "use strict";
+const Account = require("../models/account.model");
 const NfcLink = require("../models/nfclink.model");
 const logger = require("./logger.service");
 
@@ -12,6 +13,46 @@ function findById(id) {
     const TAG = `[Nfc Service # findById]:`;
 
     return logger.logQuery(TAG, "nfcLink", id, NfcLink.findById(id));
+}
+
+/**
+ * @function findAllWithEmail
+ * @return {Aggregate} The aggregate will resolve to {id: ObjectId, accountId: ObjectId | null, email: string | null}[].
+ * @description Finds every tag along with the email of the account it is assigned to. If a tag's account
+ * no longer exists, accountId is set but email is null.
+ */
+function findAllWithEmail() {
+    const TAG = `[Nfc Service # findAllWithEmail]:`;
+
+    return logger.logQuery(
+        TAG,
+        "nfcLink",
+        {},
+        NfcLink.aggregate([
+            { $sort: { _id: 1 } },
+            {
+                $lookup: {
+                    from: Account.collection.name,
+                    localField: "accountId",
+                    foreignField: "_id",
+                    as: "account",
+                },
+            },
+            {
+                $project: {
+                    _id: 0,
+                    id: "$_id",
+                    accountId: { $ifNull: ["$accountId", null] },
+                    email: {
+                        $ifNull: [
+                            { $arrayElemAt: ["$account.email", 0] },
+                            null,
+                        ],
+                    },
+                },
+            },
+        ]),
+    );
 }
 
 /**
@@ -34,11 +75,34 @@ function assignToAccount(id, accountId) {
     return logger.logUpdate(
         TAG,
         "nfcLink",
-        NfcLink.findOneAndUpdate(query, { accountId: accountId }, { new: true }),
+        NfcLink.findOneAndUpdate(
+            query,
+            { accountId: accountId },
+            { new: true },
+        ),
+    );
+}
+
+/**
+ * @function unassign
+ * @param {ObjectId} id The id of the NfcLink
+ * @return {DocumentQuery} The document query will resolve to the updated NfcLink, or null if the tag
+ * does not exist.
+ * @description Removes a tag from the account it is assigned to, if any.
+ */
+function unassign(id) {
+    const TAG = `[Nfc Service # unassign]:`;
+
+    return logger.logUpdate(
+        TAG,
+        "nfcLink",
+        NfcLink.findByIdAndUpdate(id, { accountId: null }, { new: true }),
     );
 }
 
 module.exports = {
     findById: findById,
+    findAllWithEmail: findAllWithEmail,
     assignToAccount: assignToAccount,
+    unassign: unassign,
 };

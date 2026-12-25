@@ -36,24 +36,40 @@ async function findById(req, res, next) {
 
 /**
  * @async
- * @function assignNfcLink
- * @param {{body: {id: ObjectId, accountId: ObjectId}}} req
+ * @function findAll
+ * @param {{body: {}}} req
  * @param {*} res
  * @param {(err?) => void} next
- * @description Assigns the tag req.body.id to the account req.body.accountId, and places the updated
- * tag in req.body.nfcLink. Never takes a tag from another account, or replaces an account's existing tag.
+ * @description Finds every tag with its account's email, and places them in req.body.nfcLinks.
+ */
+async function findAll(req, res, next) {
+    req.body.nfcLinks = await Services.Nfc.findAllWithEmail();
+    return next();
+}
+
+/**
+ * @async
+ * @function assignNfcLink
+ * @param {{body: {id: ObjectId, accountId?: ObjectId, email?: string}}} req
+ * @param {*} res
+ * @param {(err?) => void} next
+ * @description Assigns the tag req.body.id to the account identified by req.body.accountId or
+ * req.body.email, and places the updated tag in req.body.nfcLink. Never takes a tag from another account, or replaces an account's existing tag.
  */
 async function assignNfcLink(req, res, next) {
-    const { id, accountId } = req.body;
+    const { id, email } = req.body;
 
-    const account = await Services.Account.findById(accountId);
+    const account = email
+        ? await Services.Account.findByEmail(String(email).toLowerCase())
+        : await Services.Account.findById(req.body.accountId);
     if (!account) {
         return next({
             status: 404,
             message: Constants.Error.ACCOUNT_404_MESSAGE,
-            data: { accountId: accountId },
+            data: email ? { email: email } : { accountId: req.body.accountId },
         });
     }
+    const accountId = account._id;
 
     let nfcLink;
     try {
@@ -85,7 +101,32 @@ async function assignNfcLink(req, res, next) {
     return next();
 }
 
+/**
+ * @async
+ * @function unassignNfcLink
+ * @param {{body: {id: ObjectId}}} req
+ * @param {*} res
+ * @param {(err?) => void} next
+ * @description Unassigns the tag req.body.id, and places the updated tag in req.body.nfcLink. Succeeds if
+ * the tag is already unassigned.
+ */
+async function unassignNfcLink(req, res, next) {
+    const nfcLink = await Services.Nfc.unassign(req.body.id);
+    if (!nfcLink) {
+        return next({
+            status: 404,
+            message: Constants.Error.NFC_404_MESSAGE,
+            data: { id: req.body.id },
+        });
+    }
+
+    req.body.nfcLink = nfcLink;
+    return next();
+}
+
 module.exports = {
     findById: Middleware.Util.asyncMiddleware(findById),
+    findAll: Middleware.Util.asyncMiddleware(findAll),
     assignNfcLink: Middleware.Util.asyncMiddleware(assignNfcLink),
+    unassignNfcLink: Middleware.Util.asyncMiddleware(unassignNfcLink),
 };

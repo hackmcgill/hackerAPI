@@ -6,7 +6,7 @@
  * ===***===***===***===***===***===***===***===***===
  *
  * If you are adding a route to this list, update this number
- * next avaiable createFromTime value: 184
+ * next avaiable createFromTime value: 186
  *
  * If you are deleting a route from this list, please add the ID to the list of 'reserved' IDs,
  * so that we don't accidentally assign someone to a given ID.
@@ -471,15 +471,25 @@ const settingsRoutes = {
 };
 
 const nfcRoutes = {
+    patchAnyAssignById: {
+        requestType: Constants.REQUEST_TYPES.PATCH,
+        uri: "/api/nfc/assign/" + Constants.ROLE_CATEGORIES.ALL,
+        _id: mongoose.Types.ObjectId.createFromTime(182),
+    },
     getAnyById: {
         requestType: Constants.REQUEST_TYPES.GET,
         uri: "/api/nfc/" + Constants.ROLE_CATEGORIES.ALL,
         _id: mongoose.Types.ObjectId.createFromTime(183),
     },
-    patchAnyAssignById: {
+    getAll: {
+        requestType: Constants.REQUEST_TYPES.GET,
+        uri: "/api/nfc/",
+        _id: mongoose.Types.ObjectId.createFromTime(184),
+    },
+    patchAnyUnassignById: {
         requestType: Constants.REQUEST_TYPES.PATCH,
-        uri: "/api/nfc/assign/" + Constants.ROLE_CATEGORIES.ALL,
-        _id: mongoose.Types.ObjectId.createFromTime(182),
+        uri: "/api/nfc/unassign/" + Constants.ROLE_CATEGORIES.ALL,
+        _id: mongoose.Types.ObjectId.createFromTime(185),
     },
 };
 

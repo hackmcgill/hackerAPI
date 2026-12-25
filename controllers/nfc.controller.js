@@ -31,7 +31,37 @@ function assignedNfcLink(req, res) {
     });
 }
 
+/**
+ * @function showNfcLinks
+ * @param {{body: {nfcLinks: Object[]}}} req
+ * @param {*} res
+ * @return {JSON} Success status and array of tags
+ * @description Returns the tags located in req.body.nfcLinks
+ */
+function showNfcLinks(req, res) {
+    return res.status(200).json({
+        message: Constants.Success.NFC_READ,
+        data: req.body.nfcLinks,
+    });
+}
+
+/**
+ * @function unassignedNfcLink
+ * @param {{body: {nfcLink: Object}}} req
+ * @param {*} res
+ * @return {JSON} Success status and NfcLink object
+ * @description Returns the JSON of the NfcLink object located in req.body.nfcLink
+ */
+function unassignedNfcLink(req, res) {
+    return res.status(200).json({
+        message: Constants.Success.NFC_UNASSIGN,
+        data: req.body.nfcLink.toJSON(),
+    });
+}
+
 module.exports = {
     showNfcLink: showNfcLink,
+    showNfcLinks: showNfcLinks,
     assignedNfcLink: assignedNfcLink,
+    unassignedNfcLink: unassignedNfcLink,
 };

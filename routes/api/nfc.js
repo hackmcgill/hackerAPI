@@ -23,6 +23,34 @@ module.exports = {
         const nfcRouter = express.Router();
 
         /**
+         * @api {get} /nfc/ get all NFC tags
+         * @apiName getNfcLinks
+         * @apiGroup Nfc
+         * @apiVersion 3.1.4
+         *
+         * @apiSuccess {string} message Success message
+         * @apiSuccess {object[]} data All tags. accountId and email are null if the tag is unassigned. Only email is null if the tag's account no longer exists.
+         * @apiSuccessExample {object} Success-Response:
+         *      {
+         *          "message": "NFC tag retrieval successful.",
+         *          "data": [{
+         *              "id": "5bff4d736f86be0a41badb91",
+         *              "accountId": "5bff2a35e533b0f6562b4998",
+         *              "email": "abc@def.com"
+         *          }]
+         *      }
+         * @apiPermission Administrator
+         */
+        nfcRouter
+            .route("/")
+            .get(
+                Middleware.Auth.ensureAuthenticated(),
+                Middleware.Auth.ensureAuthorized(),
+                Middleware.Nfc.findAll,
+                Controllers.Nfc.showNfcLinks,
+            );
+
+        /**
          * @api {patch} /nfc/assign/:id assign an NFC tag to an account
          * @apiName assignNfcLink
          * @apiGroup Nfc
@@ -30,7 +58,8 @@ module.exports = {
          * @apiDescription Assigns a registered tag to an account. Fails if the tag belongs to another account, or if the account already has a different tag. Repeating a successful request succeeds.
          *
          * @apiParam (param) {ObjectId} id NfcLink id
-         * @apiParam (body) {ObjectId} accountId The id of the account to assign the tag to
+         * @apiParam (body) {ObjectId} [accountId] The id of the account to assign the tag to. Exactly one of accountId or email is required.
+         * @apiParam (body) {string} [email] The email of the account to assign the tag to
          *
          * @apiSuccess {string} message Success message
          * @apiSuccess {object} data NfcLink object
@@ -63,6 +92,45 @@ module.exports = {
                 Middleware.parseBody.middleware,
                 Middleware.Nfc.assignNfcLink,
                 Controllers.Nfc.assignedNfcLink,
+            );
+
+        /**
+         * @api {patch} /nfc/unassign/:id unassign an NFC tag
+         * @apiName unassignNfcLink
+         * @apiGroup Nfc
+         * @apiVersion 3.1.4
+         * @apiDescription Removes a tag from the account it is assigned to. Succeeds if the tag is already unassigned.
+         *
+         * @apiParam (param) {ObjectId} id NfcLink id
+         *
+         * @apiSuccess {string} message Success message
+         * @apiSuccess {object} data NfcLink object
+         * @apiSuccessExample {object} Success-Response:
+         *      {
+         *          "message": "NFC tag unassignment successful.",
+         *          "data": {
+         *              "id": "5bff4d736f86be0a41badb91",
+         *              "accountId": null,
+         *              "createdAt": "2027-01-10T14:00:00.000Z",
+         *              "updatedAt": "2027-01-16T14:00:00.000Z"
+         *          }
+         *      }
+         *
+         * @apiError {string} message Error message
+         * @apiError {object} data Details of the error
+         * @apiErrorExample {object} Error-Response:
+         *      {"message": "NFC tag not found", "data": {"id": "5bff4d736f86be0a41badb91"}}
+         * @apiPermission Administrator
+         */
+        nfcRouter
+            .route("/unassign/:id")
+            .patch(
+                Middleware.Validator.RouteParam.idValidator,
+                Middleware.Auth.ensureAuthenticated(),
+                Middleware.Auth.ensureAuthorized([Services.Nfc.findById]),
+                Middleware.parseBody.middleware,
+                Middleware.Nfc.unassignNfcLink,
+                Controllers.Nfc.unassignedNfcLink,
             );
 
         /**

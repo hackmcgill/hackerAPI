@@ -19,6 +19,8 @@ const Constants = {
     General: require("../constants/general.constant"),
     Success: require("../constants/success.constant"),
     Error: require("../constants/error.constant"),
+    Role: require("../constants/role.constant"),
+    Routes: require("../constants/routes.constant"),
 };
 
 const Admin = util.account.staffAccounts.stored[0];
@@ -153,7 +155,36 @@ describe("PATCH assign NFC tag", function () {
             .should.deep.equal([200, 409]);
     });
 
+    for (const [name, account] of [
+        ["a hacker", Hacker],
+        ["a staff member", Admin],
+    ]) {
+        it(`should SUCCEED by email for ${name}'s account, ignoring case`, async function () {
+            await login(Admin);
+            const res = await assign(unclaimed1._id, {
+                email: account.email.toUpperCase(),
+            });
+            expectResponse(res, 200, Constants.Success.NFC_ASSIGN);
+            await expectOwner(unclaimed1, account._id);
+        });
+    }
+
+    it("should FAIL when no account has the email", async function () {
+        await login(Admin);
+        const res = await assign(unclaimed1._id, {
+            email: "nobody@example.com",
+        });
+        expectResponse(res, 404, Constants.Error.ACCOUNT_404_MESSAGE);
+        await expectOwner(unclaimed1, null);
+    });
+
     for (const [name, tagId, body] of [
+        ["the email is malformed", unclaimed1._id, { email: "abc" }],
+        [
+            "both accountId and email are given",
+            unclaimed1._id,
+            { accountId: Hacker._id, email: Hacker.email },
+        ],
         ["the tag id is malformed", "abc", { accountId: Hacker._id }],
         ["the accountId is malformed", unclaimed1._id, { accountId: "abc" }],
         ["the accountId is missing", unclaimed1._id, {}],
@@ -164,6 +195,123 @@ describe("PATCH assign NFC tag", function () {
             expectResponse(res, 422, Constants.Error.VALIDATION_422_MESSAGE);
         });
     }
+});
+
+describe("Staff management of NFC tags", function () {
+    let agent;
+
+    beforeEach(async function () {
+        this.timeout(60000);
+        await util.account.storeOneOfEach();
+        await util.role.storeAll();
+        await util.roleBinding.storeAll();
+        await util.nfcLink.storeAll();
+        agent = chai.request.agent(server.app);
+    });
+
+    afterEach(function () {
+        agent.close();
+    });
+
+    function login(account) {
+        return new Promise((resolve, reject) => {
+            util.auth.login(agent, account, (err) =>
+                err ? reject(err) : resolve(),
+            );
+        });
+    }
+
+    const list = () => agent.get("/api/nfc");
+    const unassign = (id) => agent.patch(`/api/nfc/unassign/${id}`);
+
+    it("should list every tag with only its id, accountId and email", async function () {
+        const missingAccountId = new mongoose.Types.ObjectId();
+        const orphaned = await NfcLink.create({ accountId: missingAccountId });
+        const owner = util.account.hackerAccounts.stored.team[0];
+
+        await login(Admin);
+        const res = await list();
+        res.should.have.status(200);
+        res.body.message.should.equal(Constants.Success.NFC_READ);
+        res.body.data.should.have.deep.members([
+            { id: String(unclaimed1._id), accountId: null, email: null },
+            { id: String(unclaimed2._id), accountId: null, email: null },
+            {
+                id: String(claimed._id),
+                accountId: String(owner._id),
+                email: owner.email.toLowerCase(),
+            },
+            {
+                id: String(orphaned._id),
+                accountId: String(missingAccountId),
+                email: null,
+            },
+        ]);
+    });
+
+    it("should list no tags when there are none", async function () {
+        await NfcLink.deleteMany({});
+        await login(Admin);
+        const res = await list();
+        res.should.have.status(200);
+        res.body.data.should.deep.equal([]);
+    });
+
+    it("should unassign a tag, repeatably, freeing the tag and the account", async function () {
+        await login(Admin);
+        for (let i = 0; i < 2; i++) {
+            const res = await unassign(claimed._id);
+            res.should.have.status(200);
+            res.body.message.should.equal(Constants.Success.NFC_UNASSIGN);
+            chai.expect(res.body.data.accountId).to.equal(null);
+        }
+
+        for (const [tag, accountId] of [
+            [claimed, Hacker._id],
+            [unclaimed1, claimed.accountId],
+        ]) {
+            const res = await agent
+                .patch(`/api/nfc/assign/${tag._id}`)
+                .send({ accountId });
+            res.should.have.status(200);
+        }
+    });
+
+    it("should FAIL to unassign a tag that does not exist", async function () {
+        await login(Admin);
+        const res = await unassign(new mongoose.Types.ObjectId());
+        res.should.have.status(404);
+        res.body.message.should.equal(Constants.Error.NFC_404_MESSAGE);
+    });
+
+    it("should FAIL to unassign a malformed id", async function () {
+        await login(Admin);
+        const res = await unassign("abc");
+        res.should.have.status(422);
+    });
+
+    for (const [name, account, status] of [
+        ["not logged in", null, 401],
+        ["a hacker", Hacker, 403],
+        ["a volunteer", Volunteer, 403],
+    ]) {
+        it(`should respond ${status} when ${name}`, async function () {
+            if (account) await login(account);
+            (await list()).should.have.status(status);
+            (await unassign(claimed._id)).should.have.status(status);
+            const stored = await NfcLink.findById(claimed._id);
+            String(stored.accountId).should.equal(String(claimed.accountId));
+        });
+    }
+
+    it("should not be permitted for Hackboard", function () {
+        const { getAll, patchAnyUnassignById } = Constants.Routes.nfcRoutes;
+        const uris = Constants.Role.allRolesArray
+            .find((role) => role.name === Constants.General.HACKBOARD)
+            .routes.map((route) => route.uri);
+        uris.should.not.include(getAll.uri);
+        uris.should.not.include(patchAnyUnassignById.uri);
+    });
 });
 
 describe("GET NFC tag by id", function () {
