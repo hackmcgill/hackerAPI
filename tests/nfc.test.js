@@ -29,6 +29,27 @@ const Hacker = util.account.hackerAccounts.stored.noTeam[0];
 const OtherHacker = util.account.hackerAccounts.stored.noTeam[1];
 const { unclaimed1, unclaimed2, claimed } = util.nfcLink;
 
+describe("NFC tag ids", function () {
+    it("should not share the parts that regular ObjectIds have in common", function () {
+        // bytes 0-3 are a timestamp, 4-8 are fixed per process, and 9-11 are a counter
+        const timestamps = new Set();
+        const processValues = new Set();
+        for (let i = 0; i < 100; i++) {
+            const id = String(new NfcLink()._id);
+            mongoose.isValidObjectId(id).should.equal(true);
+            timestamps.add(id.slice(0, 8));
+            processValues.add(id.slice(8, 18));
+        }
+        timestamps.size.should.be.above(90);
+        processValues.size.should.be.above(90);
+    });
+
+    it("should keep an id that is given explicitly", function () {
+        const id = new mongoose.Types.ObjectId();
+        String(new NfcLink({ _id: id })._id).should.equal(String(id));
+    });
+});
+
 describe("PATCH assign NFC tag", function () {
     let agent;
 
@@ -247,6 +268,19 @@ describe("Staff management of NFC tags", function () {
                 email: null,
             },
         ]);
+    });
+
+    it("should list tags in the order they were created", async function () {
+        await NfcLink.deleteMany({});
+        const ids = [];
+        for (let i = 0; i < 8; i++) {
+            const createdAt = new Date(2027, 0, i + 1);
+            const tag = await NfcLink.create({ createdAt });
+            ids.push(String(tag._id));
+        }
+        await login(Admin);
+        const res = await list();
+        res.body.data.map((tag) => tag.id).should.deep.equal(ids);
     });
 
     it("should list no tags when there are none", async function () {
