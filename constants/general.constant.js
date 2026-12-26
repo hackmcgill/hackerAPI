@@ -243,11 +243,21 @@ CREATE_ACC_EMAIL_SUBJECTS[
     HACKBOARD
 ] = `You've been invited to create a hackboard account for ${HACKATHON_NAME}`;
 
+// The meals served at the event. Each account can receive each of them once.
+const MEALS = [
+    "Saturday Breakfast",
+    "Saturday Lunch",
+    "Saturday Dinner",
+    "Sunday Breakfast",
+    "Sunday Lunch",
+];
+
 const CACHE_TIMEOUT_STATS = 5 * 60 * 1000;
 const CACHE_KEY_STATS = "hackerStats";
 
 module.exports = {
     HACKATHON_NAME: HACKATHON_NAME,
+    MEALS: MEALS,
     DEVPOST_REGEX: DEVPOST_REGEX,
     EMAIL_REGEX: EMAIL_REGEX,
     ANY_REGEX: ANY_REGEX,
