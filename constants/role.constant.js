@@ -87,6 +87,7 @@ const volunteerRole = {
 
         Constants.Routes.nfcRoutes.getAnyById,
         Constants.Routes.nfcRoutes.patchAnyAssignById,
+        Constants.Routes.nfcRoutes.postAnyMealById,
     ],
 };
 

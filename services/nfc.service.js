@@ -1,5 +1,6 @@
 "use strict";
 const Account = require("../models/account.model");
+const Meal = require("../models/meal.model");
 const NfcLink = require("../models/nfclink.model");
 const logger = require("./logger.service");
 
@@ -100,9 +101,22 @@ function unassign(id) {
     );
 }
 
+/**
+ * @function trackMeal
+ * @param {ObjectId} accountId The id of the account receiving the meal
+ * @param {string} meal One of the MEALS constant
+ * @return {Promise<Meal>} The promise will resolve to the created Meal. Rejects with a duplicate key error
+ * if the account has already received the meal.
+ * @description Records that an account has received a meal.
+ */
+function trackMeal(accountId, meal) {
+    return new Meal({ accountId: accountId, meal: meal }).save();
+}
+
 module.exports = {
     findById: findById,
     findAllWithEmail: findAllWithEmail,
     assignToAccount: assignToAccount,
     unassign: unassign,
+    trackMeal: trackMeal,
 };

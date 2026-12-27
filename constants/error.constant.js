@@ -24,6 +24,9 @@ const TEAM_JOIN_SAME_409_MESSAGE = "Hacker is already on receiving team";
 const NFC_CLAIMED_409_MESSAGE =
     "NFC tag is already assigned to another account";
 const NFC_ACCOUNT_409_MESSAGE = "Account already has an NFC tag";
+const NFC_UNASSIGNED_409_MESSAGE = "NFC tag is not assigned to an account";
+const MEAL_409_MESSAGE = "Account has already received this meal";
+const MEAL_CLOSED_409_MESSAGE = "No meal is currently being served";
 
 const TEAM_MEMBER_422_MESSAGE = "Duplicate team member in input";
 const VALIDATION_422_MESSAGE = "Validation failed";
@@ -100,4 +103,7 @@ module.exports = {
     NFC_404_MESSAGE: NFC_404_MESSAGE,
     NFC_CLAIMED_409_MESSAGE: NFC_CLAIMED_409_MESSAGE,
     NFC_ACCOUNT_409_MESSAGE: NFC_ACCOUNT_409_MESSAGE,
+    NFC_UNASSIGNED_409_MESSAGE: NFC_UNASSIGNED_409_MESSAGE,
+    MEAL_409_MESSAGE: MEAL_409_MESSAGE,
+    MEAL_CLOSED_409_MESSAGE: MEAL_CLOSED_409_MESSAGE,
 };

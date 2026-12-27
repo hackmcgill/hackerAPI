@@ -134,6 +134,39 @@ module.exports = {
             );
 
         /**
+         * @api {post} /nfc/meal/:id track a meal for the holder of an NFC tag
+         * @apiName trackMeal
+         * @apiGroup Nfc
+         * @apiVersion 3.1.4
+         * @apiDescription Tracks the currentMeal in the settings. Fails if no meal is being served, if the tag is not assigned, or if its account has already received the meal.
+         *
+         * @apiParam (param) {ObjectId} id NfcLink id
+         *
+         * @apiSuccess {string} message Success message
+         * @apiSuccess {object} data The meal that was tracked
+         * @apiSuccessExample {object} Success-Response:
+         *      {"message": "Meal tracking successful.", "data": {"meal": "Saturday Lunch"}}
+         *
+         * @apiError {string} message Error message
+         * @apiError {object} data Details of the error
+         * @apiErrorExample {object} Error-Response:
+         *      {"message": "NFC tag is not assigned to an account", "data": {"id": "5bff4d736f86be0a41badb91"}}
+         * @apiPermission Administrator
+         * @apiPermission Hackboard
+         * @apiPermission Volunteer
+         */
+        nfcRouter
+            .route("/meal/:id")
+            .post(
+                Middleware.Validator.RouteParam.idValidator,
+                Middleware.Auth.ensureAuthenticated(),
+                Middleware.Auth.ensureAuthorized([Services.Nfc.findById]),
+                Middleware.parseBody.middleware,
+                Middleware.Nfc.trackMeal,
+                Controllers.Nfc.trackedMeal,
+            );
+
+        /**
          * @api {get} /nfc/:id get an NFC tag
          * @apiName getNfcLink
          * @apiGroup Nfc

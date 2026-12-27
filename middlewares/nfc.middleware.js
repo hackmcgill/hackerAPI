@@ -2,6 +2,7 @@
 const Services = {
     Account: require("../services/account.service"),
     Nfc: require("../services/nfc.service"),
+    Settings: require("../services/settings.service"),
 };
 const Middleware = {
     Util: require("./util.middleware"),
@@ -124,9 +125,61 @@ async function unassignNfcLink(req, res, next) {
     return next();
 }
 
+/**
+ * @async
+ * @function trackMeal
+ * @param {{body: {id: ObjectId}}} req
+ * @param {*} res
+ * @param {(err?) => void} next
+ * @description Records that the account assigned to the tag req.body.id has received the current meal, and
+ * places the name of the meal in req.body.meal. Fails if no meal is being served, if the tag is not
+ * assigned, or if the account has already received the meal.
+ */
+async function trackMeal(req, res, next) {
+    const { id } = req.body;
+
+    const nfcLink = await Services.Nfc.findById(id);
+    if (!nfcLink || !nfcLink.accountId) {
+        return next({
+            status: nfcLink ? 409 : 404,
+            message: nfcLink
+                ? Constants.Error.NFC_UNASSIGNED_409_MESSAGE
+                : Constants.Error.NFC_404_MESSAGE,
+            data: { id: id },
+        });
+    }
+
+    const settings = await Services.Settings.getSettings();
+    const meal = settings && settings.currentMeal;
+    if (!meal) {
+        return next({
+            status: 409,
+            message: Constants.Error.MEAL_CLOSED_409_MESSAGE,
+            data: { id: id },
+        });
+    }
+
+    try {
+        await Services.Nfc.trackMeal(nfcLink.accountId, meal);
+    } catch (err) {
+        if (err.code === MONGO_DUPLICATE_KEY_CODE) {
+            return next({
+                status: 409,
+                message: Constants.Error.MEAL_409_MESSAGE,
+                data: { accountId: nfcLink.accountId, meal: meal },
+            });
+        }
+        throw err;
+    }
+
+    req.body.meal = meal;
+    return next();
+}
+
 module.exports = {
     findById: Middleware.Util.asyncMiddleware(findById),
     findAll: Middleware.Util.asyncMiddleware(findAll),
     assignNfcLink: Middleware.Util.asyncMiddleware(assignNfcLink),
     unassignNfcLink: Middleware.Util.asyncMiddleware(unassignNfcLink),
+    trackMeal: Middleware.Util.asyncMiddleware(trackMeal),
 };

@@ -35,6 +35,7 @@ const TRAVEL_UPDATE = "Travel update successful.";
 const NFC_READ = "NFC tag retrieval successful.";
 const NFC_ASSIGN = "NFC tag assignment successful.";
 const NFC_UNASSIGN = "NFC tag unassignment successful.";
+const MEAL_TRACK = "Meal tracking successful.";
 
 const ROLE_CREATE = "Role creation successful.";
 
@@ -96,6 +97,7 @@ module.exports = {
     NFC_READ: NFC_READ,
     NFC_ASSIGN: NFC_ASSIGN,
     NFC_UNASSIGN: NFC_UNASSIGN,
+    MEAL_TRACK: MEAL_TRACK,
 
     ROLE_CREATE: ROLE_CREATE,
 

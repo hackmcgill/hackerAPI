@@ -59,9 +59,24 @@ function unassignedNfcLink(req, res) {
     });
 }
 
+/**
+ * @function trackedMeal
+ * @param {{body: {meal: string}}} req
+ * @param {*} res
+ * @return {JSON} Success status and the name of the meal
+ * @description Returns the meal that was tracked
+ */
+function trackedMeal(req, res) {
+    return res.status(200).json({
+        message: Constants.Success.MEAL_TRACK,
+        data: { meal: req.body.meal },
+    });
+}
+
 module.exports = {
     showNfcLink: showNfcLink,
     showNfcLinks: showNfcLinks,
     assignedNfcLink: assignedNfcLink,
     unassignedNfcLink: unassignedNfcLink,
+    trackedMeal: trackedMeal,
 };
