@@ -4,9 +4,11 @@ const HACKATHON_NAME = "McHacks";
 
 // constants kept in alphabetical order
 // matches optional http://, https://, http:, https:, and optional www., and then matches for devpost.com and further parameters
-const DEVPOST_REGEX = /^(http(s)?:(\/\/)?)?(www\.)?(([-a-zA-Z0-9@:%._\+~#=]{2,256}\.)?devpost\.com)\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)$/;
+const DEVPOST_REGEX =
+    /^(http(s)?:(\/\/)?)?(www\.)?(([-a-zA-Z0-9@:%._\+~#=]{2,256}\.)?devpost\.com)\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)$/;
 // from https://emailregex.com
-const EMAIL_REGEX = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+const EMAIL_REGEX =
+    /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 const HACKER_STATUS_NONE = "None";
 const HACKER_STATUS_APPLIED = "Applied";
 const HACKER_STATUS_ACCEPTED = "Accepted";
@@ -27,16 +29,16 @@ const HACKER_STATUSES = [
     HACKER_STATUS_CONFIRMED,
     HACKER_STATUS_WITHDRAWN,
     HACKER_STATUS_CHECKED_IN,
-    HACKER_STATUS_DECLINED
+    HACKER_STATUS_DECLINED,
 ];
 
-const HACKER_REVIEWER_STATUS_NONE = 'None';
-const HACKER_REVIEWER_STATUS_POOR = 'Poor';
-const HACKER_REVIEWER_STATUS_WEAK = 'Weak';
-const HACKER_REVIEWER_STATUS_AVERAGE = 'Average';
-const HACKER_REVIEWER_STATUS_STRONG = 'Strong';
-const HACKER_REVIEWER_STATUS_OUTSTANDING = 'Outstanding';
-const HACKER_REVIEWER_STATUS_WHITELIST = 'Whitelist';
+const HACKER_REVIEWER_STATUS_NONE = "None";
+const HACKER_REVIEWER_STATUS_POOR = "Poor";
+const HACKER_REVIEWER_STATUS_WEAK = "Weak";
+const HACKER_REVIEWER_STATUS_AVERAGE = "Average";
+const HACKER_REVIEWER_STATUS_STRONG = "Strong";
+const HACKER_REVIEWER_STATUS_OUTSTANDING = "Outstanding";
+const HACKER_REVIEWER_STATUS_WHITELIST = "Whitelist";
 const HACKER_REVIEWER_STATUSES = [
     HACKER_REVIEWER_STATUS_NONE,
     HACKER_REVIEWER_STATUS_POOR,
@@ -48,47 +50,46 @@ const HACKER_REVIEWER_STATUSES = [
 ];
 
 const HACKER_REVIEWER_NAMES = [
-    '',
-    'Amy',
-    'Carolyn',
-    'Clara',
-    'Debo',
-    'Deon',
-    'Doaa',
-    'Emily',
-    'Emma',
-    'Ethan',
-    'Evan',
-    'Finnley',
-    'Gabriel',
-    'Ian',
-    'Inaya',
-    'Jake',
-    'Jamie',
-    'Jane J.',
-    'Jane K.',
-    'Jeffrey',
-    'Joshua',
-    'Jyothsna',
-    'Khyati',
-    'Michael',
-    'Mika',
-    'Mubeen',
-    'Mira',
-    'Oishika',
-    'Olivia',
-    'Qi',
-    'Rémi',
-    'Sebastian',
-    'Shirley',
-    'Sihan',
-    'Siva',
-    'Snigdha',
-    'Stephanie',
-    'Tavi',
-    'Tina',
-    'Vipul',
-    'Yue Qian',
+    "Siva",
+    "Shirley",
+    "Ikram",
+    "Doaa",
+    "Jeffrey",
+    "Clara",
+    "Alex",
+    "Aidan",
+    "Arnav",
+    "Jen",
+    "Rémi",
+    "Yueqian",
+    "Emily",
+    "Shuya",
+    "Emma",
+    "Yueran",
+    "Julia",
+    "Jimmy",
+    "Dongshen",
+    "Jaanya",
+    "Julien",
+    "Daniel",
+    "Carolyn",
+    "Jane",
+    "Tavi",
+    "Jamie",
+    "Mona",
+    "Choshika",
+    "Jongmin",
+    "Muhammad",
+    "Prisha",
+    "Amy",
+    "Rhianna",
+    "Ashley",
+    "Lyland",
+    "Inaya",
+    "Janelle",
+    "Sophie",
+    "Belinda",
+    "Mika",
 ];
 
 // This date is Jan 6, 2020 00:00:00 GMT -0500
@@ -98,7 +99,7 @@ const CONFIRMATION_TYPE_INVITE = "Invite";
 const CONFIRMATION_TYPE_ORGANIC = "Organic";
 const CONFIRMATION_TYPES = [
     CONFIRMATION_TYPE_INVITE,
-    CONFIRMATION_TYPE_ORGANIC
+    CONFIRMATION_TYPE_ORGANIC,
 ];
 
 const TRAVEL_STATUS_NONE = "None"; // Hacker has not been offered compensation for travelling
@@ -115,7 +116,7 @@ const TRAVEL_STATUSES = [
     TRAVEL_STATUS_OFFERED,
     TRAVEL_STATUS_VALID,
     TRAVEL_STATUS_INVALID,
-    TRAVEL_STATUS_CLAIMED
+    TRAVEL_STATUS_CLAIMED,
 ];
 
 const SAMPLE_DIET_RESTRICTIONS = [
@@ -132,7 +133,7 @@ const SAMPLE_DIET_RESTRICTIONS = [
     "No beef",
     "No porc",
     "No fish",
-    "No shellfish"
+    "No shellfish",
 ];
 
 const HACKER = "Hacker";
@@ -155,7 +156,7 @@ const ATTENDANCE_PREFERENCES = ["Remote", "In Person"];
 
 const ROLE_CATEGORIES = {
     SELF: ":self",
-    ALL: ":all"
+    ALL: ":all",
 };
 // enum of type of requests
 const REQUEST_TYPES = {
@@ -163,7 +164,7 @@ const REQUEST_TYPES = {
     POST: "POST",
     PATCH: "PATCH",
     DELETE: "DELETE",
-    PUT: "PUT"
+    PUT: "PUT",
 };
 
 //Define names of the roles specifically associated with permission to create an account
@@ -184,7 +185,7 @@ const SPONSOR_TIERS = [
     SPONSOR_T2,
     SPONSOR_T3,
     SPONSOR_T4,
-    SPONSOR_T5
+    SPONSOR_T5,
 ];
 const EXTENDED_USER_TYPES = [
     HACKER,
@@ -195,12 +196,13 @@ const EXTENDED_USER_TYPES = [
     SPONSOR_T2,
     SPONSOR_T3,
     SPONSOR_T4,
-    SPONSOR_T5
+    SPONSOR_T5,
 ];
 
 // matches optional http://, https://, http:, https:, and optional www.
 // matches the domain, and then optional route, path, query parameters
-const URL_REGEX = /^(http(s)?:(\/\/)?)?(www\.)?([-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6})\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)$/;
+const URL_REGEX =
+    /^(http(s)?:(\/\/)?)?(www\.)?([-a-zA-Z0-9@:%._\+~#=]{2,256}\.[a-z]{2,6})\b([-a-zA-Z0-9@:%_\+.~#?&//=]*)$/;
 const ANY_REGEX = /^.+$/;
 
 const MAX_TEAM_SIZE = 4;
@@ -209,17 +211,17 @@ const WEEK_OF = "Week Of";
 
 const EMAIL_SUBJECTS = {};
 EMAIL_SUBJECTS[HACKER_STATUS_NONE] = `Get started on your application!`;
-EMAIL_SUBJECTS[
-    HACKER_STATUS_APPLIED
-] = `Thanks for applying to ${HACKATHON_NAME}!`;
+EMAIL_SUBJECTS[HACKER_STATUS_APPLIED] =
+    `Thanks for applying to ${HACKATHON_NAME}!`;
 EMAIL_SUBJECTS[HACKER_STATUS_ACCEPTED] = `Great update from ${HACKATHON_NAME}`;
-EMAIL_SUBJECTS[HACKER_STATUS_ACCEPTED_WAVE1] = `Great update from ${HACKATHON_NAME}`;
-EMAIL_SUBJECTS[HACKER_STATUS_ACCEPTED_WAVE2] = `Great update from ${HACKATHON_NAME}`;
+EMAIL_SUBJECTS[HACKER_STATUS_ACCEPTED_WAVE1] =
+    `Great update from ${HACKATHON_NAME}`;
+EMAIL_SUBJECTS[HACKER_STATUS_ACCEPTED_WAVE2] =
+    `Great update from ${HACKATHON_NAME}`;
 EMAIL_SUBJECTS[HACKER_STATUS_DECLINED] = `Update from ${HACKATHON_NAME}`;
 EMAIL_SUBJECTS[HACKER_STATUS_WAITLISTED] = `Update from ${HACKATHON_NAME}`;
-EMAIL_SUBJECTS[
-    HACKER_STATUS_CONFIRMED
-] = `Thanks for confirming your attendance to ${HACKATHON_NAME}`;
+EMAIL_SUBJECTS[HACKER_STATUS_CONFIRMED] =
+    `Thanks for confirming your attendance to ${HACKATHON_NAME}`;
 EMAIL_SUBJECTS[HACKER_STATUS_WITHDRAWN] = "Sorry to see you go";
 EMAIL_SUBJECTS[HACKER_STATUS_CHECKED_IN] = `Welcome to ${HACKATHON_NAME}`;
 
@@ -227,21 +229,16 @@ EMAIL_SUBJECTS[WEEK_OF] = `Welcome to ${HACKATHON_NAME}`;
 
 const CONFIRM_ACC_EMAIL_SUBJECT = `Confirm your ${HACKATHON_NAME} Account`;
 const CREATE_ACC_EMAIL_SUBJECTS = {};
-CREATE_ACC_EMAIL_SUBJECTS[
-    HACKER
-] = `You've been invited to create a hacker account for ${HACKATHON_NAME}`;
-CREATE_ACC_EMAIL_SUBJECTS[
-    SPONSOR
-] = `You've been invited to create a sponsor account for ${HACKATHON_NAME}`;
-CREATE_ACC_EMAIL_SUBJECTS[
-    VOLUNTEER
-] = `You've been invited to create a volunteer account for ${HACKATHON_NAME}`;
-CREATE_ACC_EMAIL_SUBJECTS[
-    STAFF
-] = `You've been invited to create a staff account for ${HACKATHON_NAME}`;
-CREATE_ACC_EMAIL_SUBJECTS[
-    HACKBOARD
-] = `You've been invited to create a hackboard account for ${HACKATHON_NAME}`;
+CREATE_ACC_EMAIL_SUBJECTS[HACKER] =
+    `You've been invited to create a hacker account for ${HACKATHON_NAME}`;
+CREATE_ACC_EMAIL_SUBJECTS[SPONSOR] =
+    `You've been invited to create a sponsor account for ${HACKATHON_NAME}`;
+CREATE_ACC_EMAIL_SUBJECTS[VOLUNTEER] =
+    `You've been invited to create a volunteer account for ${HACKATHON_NAME}`;
+CREATE_ACC_EMAIL_SUBJECTS[STAFF] =
+    `You've been invited to create a staff account for ${HACKATHON_NAME}`;
+CREATE_ACC_EMAIL_SUBJECTS[HACKBOARD] =
+    `You've been invited to create a hackboard account for ${HACKATHON_NAME}`;
 
 const CACHE_TIMEOUT_STATS = 5 * 60 * 1000;
 const CACHE_KEY_STATS = "hackerStats";
@@ -311,5 +308,5 @@ module.exports = {
     SAMPLE_DIET_RESTRICTIONS: SAMPLE_DIET_RESTRICTIONS,
     CONFIRMATION_TYPES: CONFIRMATION_TYPES,
     CONFIRMATION_TYPE_INVITE: CONFIRMATION_TYPE_INVITE,
-    CONFIRMATION_TYPE_ORGANIC: CONFIRMATION_TYPE_ORGANIC
+    CONFIRMATION_TYPE_ORGANIC: CONFIRMATION_TYPE_ORGANIC,
 };
