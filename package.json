@@ -10,6 +10,7 @@
         "test": "DEBUG=hackboard:* NODE_ENV=development mocha -r dotenv/config --reporter spec tests/**.js --exit",
         "test-windows": "DEBUG=hackboard:* SET NODE_ENV=development & mocha -r dotenv/config --reporter spec tests/**.js --exit",
         "seed": "NODE_ENV=development node ./seed/index.js",
+        "seed:nfc": "NODE_ENV=development node ./seed/nfc.seed.js",
         "docs": "apidoc -i ./routes -o ./docs/api/",
         "format": "prettier --write '**/*.js'",
         "lint": "eslint --fix '**/*.js'"
