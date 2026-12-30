@@ -1,6 +1,5 @@
 #!/bin/bash/python3
 import base64
-from json import ObjectId
 import csv
 import getpass
 import json
@@ -53,6 +52,8 @@ API_URL = 'https://api.mchacks.ca'
 
 
 s = requests.Session()
+# The production API rejects requests without an allowed Origin (see app.js)
+s.headers.update({'Origin': 'https://app.mchacks.ca'})
 
 
 def _print(msg, msgType=3, index=None, total=None):
@@ -167,6 +168,9 @@ def loadIDs() -> List[str]:
     """
     Load the list of IDs provided by user inputted file path.
     """
+    # Imported here so actions that don't need Mongo IDs run without pymongo
+    from bson import ObjectId
+
     # Get information about batch actions
     id_file = requestUntilSuccess(
         'Path to file to MongoIDs: ',
