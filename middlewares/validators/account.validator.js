@@ -19,7 +19,8 @@ module.exports = {
             true
         ),
         VALIDATOR.ageValidator("body", "age", false),
-        VALIDATOR.phoneNumberValidator("body", "phoneNumber", true)
+        VALIDATOR.phoneNumberValidator("body", "phoneNumber", true),
+        VALIDATOR.stringValidator("body", "linkedIn", true)
     ],
     updateAccountValidator: [
         VALIDATOR.stringValidator("body", "firstName", true),
@@ -30,7 +31,8 @@ module.exports = {
         VALIDATOR.alphaArrayValidator("body", "dietaryRestrictions", true),
         VALIDATOR.stringValidator("body", "gender", true),
         VALIDATOR.ageValidator("body", "age", true),
-        VALIDATOR.phoneNumberValidator("body", "phoneNumber", true)
+        VALIDATOR.phoneNumberValidator("body", "phoneNumber", true),
+        VALIDATOR.stringValidator("body", "linkedIn", true).optional()
     ],
     inviteAccountValidator: [
         VALIDATOR.regexValidator("body", "email", false, Constants.EMAIL_REGEX),

@@ -750,7 +750,7 @@ def getHackers():
                 'Graduation Year': result['application']['general']['graduationYear'],
                 'Job Interest': result['application']['general']['jobInterest'],
                 'Github': result['application']['general']['URL']['github'],
-                'LinkedIn': result['application']['general']['URL']['linkedIn'],
+                'LinkedIn': result['accountId'].get('linkedIn') or result['application']['general']['URL'].get('linkedIn', ''),
             })
 
 

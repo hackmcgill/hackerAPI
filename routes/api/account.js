@@ -74,6 +74,7 @@ module.exports = {
          * @apiParam (body) {String} password The password of the account.
          * @apiParam (body) {Number} age The user's age.
          * @apiParam (body) {Number} [phoneNumber] the user's phone number, represented as a string.
+         * @apiParam (body) {String} [linkedIn] the user's LinkedIn profile URL.
          * @apiParam (header) {JWT} [token] the user's invite token.
          * 
          * @apiParamExample {json} Request-Example:
@@ -214,6 +215,7 @@ module.exports = {
          * @apiParam (body) {String} [gender] Gender of the account creator.
          * @apiParam (body) {String} [age] Age of the account creator.
          * @apiParam (body) {Number} [phoneNumber] The user's phone number, represented as a string.
+         * @apiParam (body) {String} [linkedIn] The user's LinkedIn profile URL. Send an empty string to remove it.
          * @apiParam (body) {String[]} [dietaryRestrictions] Any dietary restrictions for the user. 'None' if there are no restrictions
          * @apiParamExample {json} Request-Example:
          *      { "gender": "Male" }
