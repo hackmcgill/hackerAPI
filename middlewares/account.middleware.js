@@ -56,7 +56,8 @@ function parseAccount(req, res, next) {
         dietaryRestrictions: req.body.dietaryRestrictions,
         gender: req.body.gender,
         age: req.body.age,
-        phoneNumber: req.body.phoneNumber
+        phoneNumber: req.body.phoneNumber,
+        linkedIn: req.body.linkedIn
     };
 
     delete req.body.firstName;
@@ -69,6 +70,7 @@ function parseAccount(req, res, next) {
     delete req.body.gender;
     delete req.body.age;
     delete req.body.phoneNumber;
+    delete req.body.linkedIn;
 
     req.body.accountDetails = accountDetails;
     return next();

@@ -52,6 +52,9 @@ const AccountSchema = new mongoose.Schema({
     },
     phoneNumber: {
         type: Number
+    },
+    linkedIn: {
+        type: String
     }
 });
 
