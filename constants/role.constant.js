@@ -80,9 +80,6 @@ const volunteerRole = {
         Constants.Routes.volunteerRoutes.getSelfById,
         Constants.Routes.volunteerRoutes.post,
 
-        Constants.Routes.hackerRoutes.patchAnyCheckInById,
-        Constants.Routes.hackerRoutes.patchSelfCheckInById,
-
         Constants.Routes.teamRoutes.get,
 
         Constants.Routes.nfcRoutes.getAnyById,
