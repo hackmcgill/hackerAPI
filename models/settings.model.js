@@ -1,5 +1,6 @@
 "use strict";
 const mongoose = require("mongoose");
+const Constants = require("../constants/general.constant");
 //describes the data type
 const settings = new mongoose.Schema({
     openTime: {
@@ -21,6 +22,15 @@ const settings = new mongoose.Schema({
     checkinOpen: {
         type: Boolean,
         default: false
+    },
+    registrationOpen: {
+        type: Boolean,
+        default: false
+    },
+    currentMeal: {
+        type: String,
+        enum: ["", ...Constants.MEALS],
+        default: ""
     }
 });
 

@@ -5,6 +5,7 @@ const Util = {
     Account: require("./util/account.test.util"),
     Bus: require("./util/bus.test.util"),
     Hacker: require("./util/hacker.test.util"),
+    NfcLink: require("./util/nfclink.test.util"),
     Role: require("./util/role.test.util"),
     RoleBinding: require("./util/roleBinding.test.util"),
     Settings: require("./util/settings.test.util"),
@@ -60,6 +61,7 @@ async function dropAll() {
     await Util.Staff.dropAll();
     await Util.Team.dropAll();
     await Util.Sponsor.dropAll();
+    await Util.NfcLink.dropAll();
     await Util.Bus.dropAll();
     await Util.Hacker.dropAll();
     await Util.Account.dropAll();

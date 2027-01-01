@@ -33,6 +33,7 @@ const volunteerRouter = require("./routes/api/volunteer");
 const roleRouter = require("./routes/api/role");
 const checkinRouter = require("./routes/api/checkin");
 const emailsRouter = require("./routes/api/emails");
+const nfcRouter = require("./routes/api/nfc");
 
 const app = express();
 Services.db.connect();
@@ -122,6 +123,8 @@ emailsRouter.activate(apiRouter);
 Services.log.info("Emails router activated");
 checkinRouter.activate(apiRouter);
 Services.log.info("Checkin router activated");
+nfcRouter.activate(apiRouter);
+Services.log.info("NFC router activated");
 
 app.use("/", indexRouter);
 app.use("/api", apiRouter);

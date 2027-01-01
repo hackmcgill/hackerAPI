@@ -8,6 +8,7 @@ const SPONSOR_404_MESSAGE = "Sponsor not found";
 const VOLUNTEER_404_MESSAGE = "Volunteer not found";
 const SETTINGS_404_MESSAGE = "Settings not found";
 const TRAVEL_404_MESSAGE = "Travel not found";
+const NFC_404_MESSAGE = "NFC tag not found";
 
 const ACCOUNT_TYPE_409_MESSAGE = "Wrong account type";
 const ACCOUNT_EMAIL_409_MESSAGE = "Email already in use";
@@ -20,6 +21,12 @@ const TEAM_NAME_409_MESSAGE = "Conflict with team name already in use";
 const HACKER_STATUS_409_MESSAGE = "Conflict with hacker status";
 const TEAM_SIZE_409_MESSAGE = "Team full";
 const TEAM_JOIN_SAME_409_MESSAGE = "Hacker is already on receiving team";
+const NFC_CLAIMED_409_MESSAGE =
+    "NFC tag is already assigned to another account";
+const NFC_ACCOUNT_409_MESSAGE = "Account already has an NFC tag";
+const NFC_UNASSIGNED_409_MESSAGE = "NFC tag is not assigned to an account";
+const MEAL_409_MESSAGE = "Account has already received this meal";
+const MEAL_CLOSED_409_MESSAGE = "No meal is currently being served";
 
 const TEAM_MEMBER_422_MESSAGE = "Duplicate team member in input";
 const VALIDATION_422_MESSAGE = "Validation failed";
@@ -92,5 +99,11 @@ module.exports = {
     SETTINGS_404_MESSAGE: SETTINGS_404_MESSAGE,
     SETTINGS_403_MESSAGE: SETTINGS_403_MESSAGE,
     TRAVEL_404_MESSAGE: TRAVEL_404_MESSAGE,
-    TRAVEL_CREATE_500_MESSAGE: TRAVEL_CREATE_500_MESSAGE
+    TRAVEL_CREATE_500_MESSAGE: TRAVEL_CREATE_500_MESSAGE,
+    NFC_404_MESSAGE: NFC_404_MESSAGE,
+    NFC_CLAIMED_409_MESSAGE: NFC_CLAIMED_409_MESSAGE,
+    NFC_ACCOUNT_409_MESSAGE: NFC_ACCOUNT_409_MESSAGE,
+    NFC_UNASSIGNED_409_MESSAGE: NFC_UNASSIGNED_409_MESSAGE,
+    MEAL_409_MESSAGE: MEAL_409_MESSAGE,
+    MEAL_CLOSED_409_MESSAGE: MEAL_CLOSED_409_MESSAGE,
 };
